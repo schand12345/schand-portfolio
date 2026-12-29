@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-forest: #056b3a;
+  --color-ink: #0d1f17;
+  --color-mint: #c5eac6;
+}
+
+:root {
+  color-scheme: light;
+  --bg-top: #ffffff;
+  --bg-bottom: #cdedce;
+  --text: #0d1f17;
+  --muted: #3d5247;
+  --surface: #ffffff;
+  --line: #c3d9ca;
+  --accent: #056b3a;
+  --soft: #eaf6ec;
+  --header: #dcf0e0;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-top: #07120d;
+  --bg-bottom: #0e2a1b;
+  --text: #edf7f0;
+  --muted: #a9c2b3;
+  --surface: #11261b;
+  --line: #2a4a38;
+  --accent: #6fdc9a;
+  --soft: #173223;
+  --header: #13301f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg-top);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A fixed layer, because iOS ignores background-attachment: fixed. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -12px rgb(6 60 34 / 0.22);
+  }
+
+  .chip {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    min-height: 3rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgb(6 60 34 / 0.45);
+  }
+  .btn-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    flex: none;
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark .btn-icon {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .dark .btn-dark {
+    background: #e8f6ec;
+    color: var(--color-ink);
+  }
+  .dark .btn-dark .btn-icon {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-outline {
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+  .btn-outline .btn-icon {
+    background: var(--surface);
+  }
+
+  .btn-contact {
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .btn-contact:hover {
+    background: #034c29;
+  }
+  .btn-contact .btn-icon {
+    background: #fff;
+    color: var(--color-forest);
+  }
+  .dark .btn-contact {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .dark .btn-contact:hover {
+    background: var(--soft);
+  }
+  .dark .btn-contact .btn-icon {
+    background: var(--soft);
+    color: var(--text);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--surface);
+    padding: 0.75rem 1rem;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float {
+    animation: none;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 8 6;
+  animation: flow 0.8s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    animation: none;
+  }
+}
