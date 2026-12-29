@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
+import CompanyLogo from '../components/CompanyLogo'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import { isVisible } from '../data/approvals'
@@ -13,7 +14,13 @@ function ProjectCard({ project }) {
   return (
     <article className="card group relative overflow-hidden p-6 text-(--text) transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
       <span className="absolute inset-x-0 top-0 h-1.5 origin-left scale-x-25 bg-linear-to-r from-forest to-mint transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
-      <span className="chip">{project.tag ?? project.tech[0]}</span>
+      <div className="flex flex-wrap gap-1.5">
+        <span className="chip inline-flex items-center gap-1.5">
+          <CompanyLogo name={project.company} />
+          {project.company}
+        </span>
+        {project.tag && <span className="chip">{project.tag}</span>}
+      </div>
       <h2 className="mt-4 text-xl font-semibold tracking-tight">
         <Link to={`/projects/${project.slug}`} className="hover:text-(--accent) hover:underline">
           {project.title}

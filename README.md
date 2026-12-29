@@ -75,7 +75,7 @@ If you rename the repository, change `base` in `vite.config.js` and the URLs in 
 | Education and awards | `src/data/education.js` |
 | Publishing approvals | `src/data/approvals.js` |
 
-**Photo:** `public/portrait.webp` is a 4:5 cut-out with a transparent background. To change it, put a new image in `public/` (about 800×1000) and update `portrait.src` and `portrait.alt` in `src/data/profile.js`.
+**Photo:** `public/profile.jpg` is shown in a 4:5 frame, cropped from the bottom. To change it, put a new image in `public/` (at least 800×1000) and update `portrait.src` and `portrait.alt` in `src/data/profile.js`.
 
 **Resume:** edit `resume/resume.html`, then in PowerShell:
 

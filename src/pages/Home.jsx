@@ -53,7 +53,7 @@ export default function Home() {
           width="600"
           height="750"
           fetchPriority="high"
-          className="mx-auto aspect-[4/5] w-full rounded-3xl bg-linear-to-b from-mint to-forest object-cover object-bottom shadow-xl sm:w-[68%]"
+          className="mx-auto aspect-[4/5] w-full rounded-3xl bg-linear-to-b from-mint to-forest object-cover object-top shadow-xl sm:w-[68%]"
         />
 
         <div className="mt-4 grid gap-3 sm:contents">
@@ -70,7 +70,7 @@ export default function Home() {
           )}
 
           {isVisible(stats.award) && (
-            <div className="card float flex items-center gap-3 p-4 [animation-delay:-4s] sm:absolute sm:top-[52%] sm:right-0 sm:max-w-60">
+            <div className="card float flex items-center gap-3 p-4 [animation-delay:-4s] sm:absolute sm:top-[63%] sm:right-0 sm:max-w-60">
               <span className="grid size-8 flex-none place-items-center rounded-full bg-(--soft) text-(--accent)">
                 <FiCheck aria-hidden="true" />
               </span>

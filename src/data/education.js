@@ -1,6 +1,7 @@
 export const education = [
   {
     title: 'Master of Computer Application',
+    school: 'University of Hyderabad',
     detail: 'University of Hyderabad, 2009 – 2012. 8.0 CGPA.',
   },
   { title: '2nd rank in OJEE', detail: 'Entrance examination for the MCA programme.' },

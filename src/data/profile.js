@@ -13,8 +13,8 @@ export const profile = {
     { text: 'Microsoft Certified C# Developer' },
     { text: 'IBM TGMC national-level project certification' },
   ],
-  // A cut-out with a transparent background, 4:5. The green backdrop comes from Home.jsx.
-  portrait: { src: asset('portrait.webp'), alt: 'Soumyajit Chand in a beige blazer' },
+  // Shown in a 4:5 frame, cropped from the bottom so the face stays in view.
+  portrait: { src: asset('profile.jpg'), alt: 'Soumyajit Chand' },
   resume: { url: asset('Soumyajit_Chand_Resume.pdf'), fileName: 'Soumyajit_Chand_Resume.pdf' },
 
   highlights: [

@@ -38,7 +38,7 @@ function NavItems() {
 function HeaderButtons() {
   return (
     <>
-      <Button to="/contact" variant="contact">
+      <Button to="/contact">
         Contact Me
       </Button>
       <Button href={profile.resume.url} download={profile.resume.fileName} icon={FiDownload}>
@@ -83,7 +83,7 @@ export default function Header() {
           </div>
           <button
             type="button"
-            className="grid size-11 cursor-pointer place-items-center rounded-full bg-ink text-white lg:hidden"
+            className="grid size-11 cursor-pointer place-items-center rounded-full bg-forest text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}

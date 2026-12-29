@@ -1,6 +1,7 @@
 import { FiArrowLeft } from 'react-icons/fi'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
+import CompanyLogo from '../components/CompanyLogo'
 import FlowDiagram from '../components/FlowDiagram'
 import InteractiveDiagram from '../components/InteractiveDiagram'
 import PageHeader from '../components/PageHeader'
@@ -18,14 +19,20 @@ export default function ProjectDetail() {
   const sections = [
     ['Problem', project.problem],
     ['What I built', project.built],
-    ['Result', project.result],
-  ]
+    ['Client benefit', project.benefit],
+    ['Performance', project.performance],
+    ['Caching and solution', project.solution],
+  ].filter(([, text]) => text)
 
   return (
     <article>
       <Button to="/projects" variant="outline" icon={FiArrowLeft} className="mb-6">
         All projects
       </Button>
+      <p className="mb-3 flex items-center gap-2 font-semibold">
+        <CompanyLogo name={project.company} className="size-8" />
+        {project.company}
+      </p>
       <PageHeader title={project.title} intro={project.summary} />
       {showPermission && <p className="-mt-6 mb-6 text-sm text-(--muted)">{project.permissionNote}.</p>}
       {project.disclaimer && <p className="card mb-6 inline-block px-5 py-3 font-medium">{project.disclaimer}</p>}

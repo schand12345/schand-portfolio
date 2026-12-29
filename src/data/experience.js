@@ -20,7 +20,8 @@ export const experience = [
     tech: ['Angular 20', 'TypeScript', 'C#', '.NET Core', 'Python', 'Microservices', 'SQL Server', 'PostgreSQL', 'Cosmos DB', 'Databricks Lakebase', 'Docker', 'Kubernetes', 'CI/CD', 'Azure', 'Application Insights', 'Azure DevOps', 'Dapr', 'Claude API'],
   },
   {
-    company: 'CyberArk (now Palo Alto Networks)',
+    company: 'CyberArk',
+    nowPartOf: 'Palo Alto Networks',
     role: 'Senior Full Stack Developer',
     location: 'Hyderabad, Telangana',
     dates: 'Mar 2021 – Oct 2025',

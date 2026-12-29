@@ -1,5 +1,6 @@
 import { FiAward } from 'react-icons/fi'
 import Button from '../components/Button'
+import CompanyLogo from '../components/CompanyLogo'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import { education } from '../data/education'
@@ -28,7 +29,7 @@ export default function About() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {education.map((item, index) => (
             <Reveal as="li" key={item.title} delay={index * 80} className="card p-5">
-              <FiAward className="text-2xl text-(--accent)" aria-hidden="true" />
+              {item.school ? <CompanyLogo name={item.school} className="size-10" /> : <FiAward className="text-2xl text-(--accent)" aria-hidden="true" />}
               <h3 className="mt-3 font-semibold">{item.title}</h3>
               <p className="mt-1 text-sm text-(--muted)">{item.detail}</p>
             </Reveal>

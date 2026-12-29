@@ -1,3 +1,4 @@
+import CompanyLogo from '../components/CompanyLogo'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import { isVisible } from '../data/approvals'
@@ -16,7 +17,16 @@ export default function Experience() {
             />
             <Reveal as="article" className="card p-6 sm:p-8">
               <p className="text-sm font-semibold text-(--accent)">{job.dates}</p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{job.company}</h2>
+              <h2 className="mt-1 flex items-center gap-3 text-2xl font-semibold tracking-tight">
+                <CompanyLogo name={job.company} className="size-9" />
+                {job.nowPartOf ? (
+                  <span className="flex flex-wrap items-center gap-x-2">
+                    {job.company} (now <CompanyLogo name={job.nowPartOf} className="size-7" /> {job.nowPartOf})
+                  </span>
+                ) : (
+                  job.company
+                )}
+              </h2>
               <p className="text-(--muted)">
                 {job.role} · {job.location}
               </p>
