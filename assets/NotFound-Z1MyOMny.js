@@ -1,0 +1,1 @@
+import{i,r}from"./index-COyJDV7a.js";import{t}from"./PageHeader-hSx_SNy4.js";var n=i();function e(){return n.jsxs(`div`,{className:`py-10`,children:[n.jsx(t,{title:`Page not found`,intro:`That page does not exist.`}),n.jsx(r,{to:`/`,children:`Back home`})]})}export{e as default};
