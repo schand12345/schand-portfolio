@@ -1,1 +1,0 @@
-import{i,r}from"./index-1OCTWI78.js";import{t}from"./PageHeader-BZEtDhwo.js";var n=i();function e(){return n.jsxs(`div`,{className:`py-10`,children:[n.jsx(t,{title:`Page not found`,intro:`That page does not exist.`}),n.jsx(r,{to:`/`,children:`Back home`})]})}export{e as default};
